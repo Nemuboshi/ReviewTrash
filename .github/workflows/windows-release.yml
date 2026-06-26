@@ -3,7 +3,7 @@ name: Windows Release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 permissions:
   contents: write
@@ -16,24 +16,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6.0.1
 
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v7.1.6
+      - name: Setup Node
+        uses: actions/setup-node@v5
         with:
-          python-version: '3.11'
+          node-version: "24"
 
-      - name: Install dependencies
-        shell: bash
-        run: uv sync --group dev
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.8.0
 
-      - name: Build Windows executable
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
         shell: bash
-        run: uv run pyinstaller ./scripts/release_windows.spec --clean --noconfirm
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Rust workspace
+        shell: bash
+        run: cargo test --workspace
+
+      - name: Check frontend workspace
+        shell: bash
+        run: |
+          pnpm --filter @review-trash/desktop typecheck
+          pnpm --filter @review-trash/desktop lint
+          pnpm --filter @review-trash/desktop test
+
+      - name: Build Windows app
+        shell: bash
+        run: pnpm --filter @review-trash/desktop tauri build
 
       - name: Check build output
         shell: bash
-        run: |
-          test -f dist/ReviewTrash.exe
-          ls -la dist
+        run: find target/release/bundle -type f
 
       - name: Publish release
         uses: softprops/action-gh-release@v2.5.0
@@ -41,5 +58,6 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            dist/ReviewTrash.exe
+            target/release/bundle/**/*.msi
+            target/release/bundle/**/*.exe
           overwrite_files: true

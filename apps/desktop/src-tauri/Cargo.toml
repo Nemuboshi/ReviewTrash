@@ -1,0 +1,28 @@
+[package]
+name = "review-trash-desktop"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+name = "review_trash_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "review-trash-desktop"
+path = "src/main.rs"
+
+[dependencies]
+review-trash-application = { path = "../../../crates/application" }
+review-trash-contracts = { path = "../../../contracts" }
+review-trash-domain = { path = "../../../crates/domain" }
+review-trash-infrastructure = { path = "../../../crates/infrastructure" }
+serde.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-fs.workspace = true
+thiserror.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+

@@ -1,0 +1,23 @@
+{
+  "name": "review-trash-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "desktop:dev": "pnpm --filter @review-trash/desktop dev",
+    "desktop:build": "pnpm --filter @review-trash/desktop build",
+    "lint": "pnpm --filter @review-trash/desktop lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --filter @review-trash/desktop typecheck",
+    "test": "pnpm --filter @review-trash/desktop test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-solid": "^0.14.5",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.48.0"
+  }
+}

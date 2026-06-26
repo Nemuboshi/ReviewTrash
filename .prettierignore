@@ -1,0 +1,7 @@
+apps/desktop/src-tauri/gen/schemas/
+contracts/bindings/*.ts
+!contracts/bindings/index.ts
+crates/domain/bindings/
+apps/desktop/dist/
+target/
+node_modules/

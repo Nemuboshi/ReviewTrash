@@ -1,0 +1,12 @@
+[package]
+name = "review-trash-application"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+review-trash-contracts = { path = "../../contracts" }
+review-trash-domain = { path = "../domain" }
+serde.workspace = true
+thiserror.workspace = true
+
