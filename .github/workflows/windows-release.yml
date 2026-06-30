@@ -37,16 +37,16 @@ jobs:
         shell: bash
         run: cargo test --workspace
 
-      - name: Check frontend workspace
+      - name: Check frontend
         shell: bash
         run: |
-          pnpm --filter @review-trash/desktop typecheck
-          pnpm --filter @review-trash/desktop lint
-          pnpm --filter @review-trash/desktop test
+          pnpm typecheck
+          pnpm lint
+          pnpm test
 
       - name: Build Windows app
         shell: bash
-        run: pnpm --filter @review-trash/desktop tauri build
+        run: pnpm tauri build
 
       - name: Check build output
         shell: bash

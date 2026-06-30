@@ -2431,63 +2431,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "review-trash-application"
-version = "0.1.0"
-dependencies = [
- "review-trash-contracts",
- "review-trash-domain",
- "serde",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "review-trash-contracts"
-version = "0.1.0"
-dependencies = [
- "serde",
- "specta",
- "thiserror 2.0.18",
- "ts-rs",
-]
-
-[[package]]
 name = "review-trash-desktop"
-version = "0.1.0"
-dependencies = [
- "review-trash-application",
- "review-trash-contracts",
- "review-trash-domain",
- "review-trash-infrastructure",
- "serde",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "review-trash-domain"
-version = "0.1.0"
-dependencies = [
- "serde",
- "thiserror 2.0.18",
- "ts-rs",
-]
-
-[[package]]
-name = "review-trash-infrastructure"
 version = "0.1.0"
 dependencies = [
  "chrono",
  "encoding_rs",
- "review-trash-application",
- "review-trash-contracts",
- "review-trash-domain",
  "serde",
  "serde_json",
+ "specta",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
  "tempfile",
  "thiserror 2.0.18",
+ "ts-rs",
 ]
 
 [[package]]

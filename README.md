@@ -13,15 +13,16 @@ A subtitle review tool for `ASS + PNG` workflows, built with `Rust + Tauri + Sol
 - Reviewed markers, plus quick jump to next unreviewed/modified row.
 - Issues panel for parse errors and missing images.
 
-## New Tauri Workspace
+## Project Structure
 
-The migrated application is split into Rust business crates and a Solid desktop frontend:
+The app uses a lightweight Tauri layout instead of a multi-package monorepo:
 
-- `crates/domain`: pure subtitle, image matching, and review rules.
-- `crates/application`: use cases and DTO assembly.
-- `crates/infrastructure`: ASS file IO, project JSON, autosave, and image indexing.
-- `contracts`: shared command, event, error, and DTO contracts.
-- `apps/desktop`: Tauri shell and Solid frontend.
+- `src`: Solid frontend.
+- `src-tauri/src/commands`: Tauri command handlers.
+- `src-tauri/src/domain`: pure subtitle, image matching, and review rules.
+- `src-tauri/src/services`: ASS file IO, project JSON, autosave, and image indexing.
+- `src-tauri/src/contracts`: Rust DTO, error, and event types.
+- `contracts/bindings`: generated TypeScript bindings consumed by the frontend.
 
 ## Frontend Stack
 
@@ -32,7 +33,7 @@ The migrated application is split into Rust business crates and a Solid desktop 
 - `Vite`
 - `TanStack Virtual`
 - `ESLint + Prettier`
-- `Vitest + @solidjs/testing-library`
+- `Vitest`
 
 ## Development
 
@@ -52,21 +53,21 @@ cargo test --workspace
 Run frontend checks:
 
 ```bash
-pnpm --filter @review-trash/desktop typecheck
-pnpm --filter @review-trash/desktop lint
-pnpm --filter @review-trash/desktop test
+pnpm typecheck
+pnpm lint
+pnpm test
 ```
 
 Run the desktop frontend during development:
 
 ```bash
-pnpm --filter @review-trash/desktop dev
+pnpm dev
 ```
 
 Run the Tauri desktop app:
 
 ```bash
-pnpm --filter @review-trash/desktop tauri dev
+pnpm tauri dev
 ```
 
 ## Image Matching Rules
